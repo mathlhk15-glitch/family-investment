@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뀨가족 투자 가이드 허브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;900&family=Pretendard:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-2:#10141c;
+    --surface:#161b25;
+    --surface-2:#1b2230;
+    --line:#262e3d;
+    --line-soft:#1e2530;
+    --ink:#eceef3;
+    --ink-dim:#9aa3b5;
+    --ink-faint:#5c6577;
+    --gold:#c9a227;
+    --gold-soft:#e8cf7a;
+    --amber:#c98a3f;
+    --teal:#3fb8a6;
+    --navy-accent:#3a5faa;
+    --red:#d9695f;
+    --green:#4caf7d;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 550px at 12% -8%, rgba(201,162,39,0.08), transparent 58%),
+      radial-gradient(900px 500px at 100% 0%, rgba(63,184,166,0.05), transparent 55%),
+      radial-gradient(800px 500px at 50% 100%, rgba(58,95,170,0.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:rgba(201,162,39,0.35); }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 26px 120px; }
+  a{ color:inherit; }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:96px 26px 56px;
+    max-width:920px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.2em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--gold-soft); display:inline-block; }
+  h1.title{
+    font-family:'Noto Serif KR',serif;
+    font-weight:900;
+    font-size:clamp(30px,4.8vw,46px);
+    line-height:1.32;
+    margin:0 0 18px;
+    color:#f4f2ea;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{ font-style:normal; color:var(--gold-soft); }
+  .hero-sub{ color:var(--ink-dim); font-size:15.5px; max-width:600px; }
+
+  .hero-meta{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .meta-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .meta-card .k{ font-size:10.5px; color:var(--ink-faint); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px; }
+  .meta-card .v{ font-size:15px; color:var(--ink); font-weight:500; }
+  .meta-card.alert{ border-color:rgba(217,105,95,0.4); background:rgba(217,105,95,0.07); }
+  .meta-card.alert .v{ color:#f0a89f; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section.block{ padding:60px 0 6px; border-bottom:1px solid var(--line); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:start; margin-bottom:24px; }
+  .block-num{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-faint); padding-top:6px; }
+  .block-num b{ display:block; font-size:26px; color:var(--gold-soft); font-weight:600; line-height:1; margin-bottom:4px; }
+  h2.block-title{ font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(20px,2.8vw,25px); color:#f2efe6; margin:0; line-height:1.4; }
+  .block-body{ grid-column:2; color:var(--ink); }
+  .block-body p{ margin:0 0 16px; font-size:15px; color:var(--ink-dim); }
+  .block-body strong{ color:#f5f1e6; font-weight:600; }
+
+  /* ---------- FLOOR DIAGRAM (signature element) ---------- */
+  .building{
+    grid-column:2;
+    position:relative;
+    padding-left:28px;
+    margin-top:6px;
+  }
+  .building::before{
+    content:"";
+    position:absolute;
+    left:9px; top:14px; bottom:14px;
+    width:2px;
+    background:linear-gradient(180deg, var(--gold-soft), var(--teal) 50%, var(--navy-accent));
+    opacity:0.5;
+  }
+  .floor{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    margin-bottom:16px;
+    transition:border-color .2s ease;
+  }
+  .floor:hover{ border-color:var(--line-strong,#3a4356); }
+  .floor::before{
+    content:"";
+    position:absolute;
+    left:-28px; top:28px;
+    width:18px; height:18px;
+    border-radius:50%;
+    border:2px solid var(--bg);
+    background:var(--dot,var(--gold-soft));
+  }
+  .floor.p1::before{ background:var(--gold-soft); }
+  .floor.p2::before{ background:var(--amber); }
+  .floor.p3::before{ background:var(--teal); }
+  .floor-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:10px; }
+  .floor-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; margin-bottom:6px; }
+  .floor-name{ font-family:'Noto Serif KR',serif; font-weight:700; font-size:19px; color:#f4f1e9; }
+  .floor-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:4px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .floor.p1 .floor-tag{ background:rgba(201,162,39,0.14); color:var(--gold-soft); border:1px solid rgba(201,162,39,0.3); }
+  .floor.p2 .floor-tag{ background:rgba(201,138,63,0.14); color:var(--amber); border:1px solid rgba(201,138,63,0.3); }
+  .floor.p3 .floor-tag{ background:rgba(63,184,166,0.14); color:var(--teal); border:1px solid rgba(63,184,166,0.3); }
+  .floor-desc{ font-size:14px; color:var(--ink-dim); margin-bottom:14px; }
+  .floor-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:12px; }
+  .floor-date{ color:var(--ink-faint); }
+  .floor-date b{ color:var(--ink-dim); font-weight:500; }
+  .floor-link{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 16px;
+    border-radius:8px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--ink);
+    text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    transition:all .15s ease;
+  }
+  .floor-link:hover{ background:var(--gold-soft); color:#1a1d24; border-color:var(--gold-soft); }
+
+  /* ---------- PRIORITY CALLOUT ---------- */
+  .priority-box{
+    grid-column:2;
+    background:linear-gradient(135deg, rgba(201,162,39,0.08), rgba(63,184,166,0.04));
+    border:1px solid rgba(201,162,39,0.3);
+    border-radius:14px;
+    padding:26px 28px;
+    margin-bottom:20px;
+  }
+  .priority-headline{
+    font-family:'Noto Serif KR',serif;
+    font-weight:700;
+    font-size:17px;
+    color:var(--gold-soft);
+    margin:0 0 16px;
+    line-height:1.6;
+  }
+  .flow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:13.5px; margin-bottom:10px; }
+  .flow .step{ background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:8px 14px; color:var(--ink); }
+  .flow .step.win{ border-color:var(--gold-soft); color:var(--gold-soft); }
+  .flow .arrow{ color:var(--ink-faint); }
+  .priority-note{ font-size:13.5px; color:var(--ink-dim); margin-top:14px; }
+
+  /* ---------- TABLE ---------- */
+  table.data{ width:100%; border-collapse:collapse; grid-column:2; margin-bottom:8px; font-size:14px; }
+  table.data th, table.data td{ text-align:left; padding:12px 14px; border-bottom:1px solid var(--line-soft); }
+  table.data th{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); font-weight:500; }
+  table.data td{ color:var(--ink-dim); }
+  table.data td.hi{ color:var(--ink); font-weight:500; }
+  table.data tr.now td{ background:rgba(217,105,95,0.07); }
+  table.data tr.now td.hi{ color:#f0a89f; }
+  code.tag{ font-family:'IBM Plex Mono',monospace; font-size:12px; background:var(--surface-2); border:1px solid var(--line); padding:2px 8px; border-radius:6px; color:var(--ink-dim); }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{ grid-column:2; }
+  .tl-item{ display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft); align-items:start; }
+  .tl-item:last-child{ border-bottom:none; }
+  .tl-date{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-faint); padding-top:2px; }
+  .tl-item.now .tl-date{ color:var(--red); font-weight:600; }
+  .tl-body b{ display:block; font-size:14.5px; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .tl-body span{ font-size:13.5px; color:var(--ink-dim); }
+  .tl-item.now{ background:rgba(217,105,95,0.06); margin:0 -14px; padding:14px; border-radius:10px; border-bottom:1px solid transparent; }
+  .tl-item.now b{ color:#f0a89f; }
+
+  /* ---------- EMERGENCY BOX ---------- */
+  .emergency{
+    grid-column:2;
+    background:rgba(217,105,95,0.06);
+    border:1px solid rgba(217,105,95,0.35);
+    border-radius:14px;
+    padding:26px 28px;
+  }
+  .emergency-head{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .emergency-head .dot{ width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(217,105,95,0.2); }
+  .emergency-head b{ font-family:'Noto Serif KR',serif; font-size:16.5px; color:#f0a89f; font-weight:700; }
+  .emergency ol{ margin:0; padding-left:20px; }
+  .emergency li{ font-size:14.5px; color:var(--ink); margin-bottom:11px; line-height:1.65; }
+  .emergency li:last-child{ margin-bottom:0; }
+  .emergency li b{ color:#f0a89f; font-weight:600; }
+
+  /* ---------- VERSION RULES ---------- */
+  .rule-list{ grid-column:2; }
+  .rule{ display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line-soft); }
+  .rule:last-child{ border-bottom:none; }
+  .rule .ico{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold-soft); flex-shrink:0; padding-top:2px; }
+  .rule p{ margin:0; font-size:14.5px; color:var(--ink-dim); }
+  .rule p b{ color:var(--ink); font-weight:600; }
+
+  footer{
+    max-width:920px; margin:0 auto; padding:50px 26px 30px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-faint);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .block-head{ grid-template-columns:1fr; }
+    .block-num{ display:flex; align-items:center; gap:8px; padding-top:0; }
+    .block-num b{ margin-bottom:0; font-size:20px; }
+    .block-body, .building, .priority-box, table.data, .timeline, .emergency, .rule-list{ grid-column:1; }
+    .building{ padding-left:24px; }
+    .floor::before{ left:-24px; }
+    .tl-item{ grid-template-columns:90px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Family Investment Governance · Hub Document</div>
+  <h1 class="title">세 문서를 잇는 <em>출입문</em>,<br>뀨가족 투자 가이드 허브</h1>
+  <p class="hero-sub">원칙은 흔들리지 않고, 운영 규칙은 개정될 때만 바뀌고, 종목 평가는 분기마다 낡는다 — 성격이 다른 세 문서를 하나로 합치지 않고, 우선순위와 점검 일정으로 연결한다.</p>
+  <div class="hero-meta">
+    <div class="meta-card">
+      <div class="k">신규 투입 규모</div>
+      <div class="v">5억원 · 4계좌</div>
+    </div>
+    <div class="meta-card">
+      <div class="k">집행 기간</div>
+      <div class="v">2026.08 – 2027.05</div>
+    </div>
+    <div class="meta-card">
+      <div class="k">허브 최종 수정</div>
+      <div class="v">2026-07-08</div>
+    </div>
+    <div class="meta-card alert">
+      <div class="k">다음 필수 점검</div>
+      <div class="v">D-115 · 10월 말</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 01 구조 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>01</b>구조</div>
+      <h2 class="block-title">문서 3층 구조</h2>
+    </div>
+    <div class="block-body">
+      <p>세 문서는 성격도, 낡는 속도도 다르다. 한 파일로 합치면 종목 평가가 낡는 순간 원칙 문서까지 신뢰를 잃는다. 그래서 층을 나누고, 이 허브에서만 연결한다.</p>
+
+      <div class="building">
+
+        <div class="floor p1">
+          <div class="floor-top">
+            <div>
+              <div class="floor-label">1층 · 왜 이렇게 투자하는가</div>
+              <div class="floor-name">투자 원칙서</div>
+            </div>
+            <div class="floor-tag">철학 · 거의 안 바뀜</div>
+          </div>
+          <div class="floor-desc">2억 이후 가족 자산 운영의 기본 태도. 세력과 싸우지 않는 게임판, 설계된 장기투자의 5가지 조건, 레버리지 금지·6개월 리밸런싱 같은 불변 규율.</div>
+          <div class="floor-foot">
+            <div class="floor-date">기준일 <b>2026-07-07</b></div>
+            <a class="floor-link" href="./2026_7_7_투자_원칙을_다시_쓴다.html">문서 열기 →</a>
+          </div>
+        </div>
+
+        <div class="floor p2">
+          <div class="floor-top">
+            <div>
+              <div class="floor-label">2층 · 실제 어떻게 운용하는가</div>
+              <div class="floor-name">실행 매뉴얼</div>
+            </div>
+            <div class="floor-tag">운영 규칙 · 개정 시에만</div>
+          </div>
+          <div class="floor-desc">자녀·부부 계좌 집행표, 가족 자산 통합 시트, AI 비중 40·45% 룰, 개별종목 7% 룰, 전략적 현금 운용 규칙. <strong>매수·매도 판단은 이 문서가 최우선.</strong></div>
+          <div class="floor-foot">
+            <div class="floor-date">기준일 <b>2026-07-07</b></div>
+            <a class="floor-link" href="./family_investment_plan.html">문서 열기 →</a>
+          </div>
+        </div>
+
+        <div class="floor p3">
+          <div class="floor-top">
+            <div>
+              <div class="floor-label">3층 · 어떤 종목을 어떻게 볼 것인가</div>
+              <div class="floor-name">4AI 교차검증 종목 평가서</div>
+            </div>
+            <div class="floor-tag">스냅샷 · 분기마다 낡음</div>
+          </div>
+          <div class="floor-desc">Gemini·ChatGPT·Claude·Perplexity가 22개 종목을 릴레이 검증한 5년 장기보유 판정표. <strong>참고자료이며 최종 결정권자가 아니다.</strong></div>
+          <div class="floor-foot">
+            <div class="floor-date">기준일 <b>2026-07-06</b> <span style="color:var(--ink-faint)">· 10월 말 재검증 예정</span></div>
+            <a class="floor-link" href="./가족포트폴리오_4AI_교차검증_최종보고서.html">문서 열기 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 우선순위 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>02</b>우선순위</div>
+      <h2 class="block-title">매수 · 매도 판단 순서</h2>
+    </div>
+    <div class="block-body">
+      <div class="priority-box">
+        <p class="priority-headline">매수도 매도도, 실행 매뉴얼의 비중 규칙이 먼저다.<br>종목 평가서의 별점은 그다음 참고자료다.</p>
+
+        <div class="flow">
+          <span class="step win">① 매뉴얼 비중 규칙 (7% / 40·45%)</span>
+          <span class="arrow">→</span>
+          <span class="step">② 종목 평가서 (별점 참고)</span>
+        </div>
+
+        <p class="priority-note">예: NVDA가 <code class="tag">★★★★★</code>여도 가족 합산 AI 비중이 45%를 넘거나 NVDA 단일 비중이 7%를 넘으면 — <strong>신규 매수 중단, 매도도 이 규칙부터 확인한다.</strong> "좋은 종목"보다 "가족 전체 비중 관리"가 항상 우선.</p>
+      </div>
+
+      <table class="data">
+        <tr><th>상황</th><th>1순위</th><th>2순위</th></tr>
+        <tr><td class="hi">신규 매수 검토</td><td class="hi">매뉴얼 비중 규칙</td><td>종목 평가서</td></tr>
+        <tr><td class="hi">매도 · 축소 검토</td><td class="hi">매뉴얼 비중 규칙</td><td>종목 평가서</td></tr>
+        <tr><td class="hi">문서끼리 충돌</td><td class="hi">실행 매뉴얼</td><td>—</td></tr>
+        <tr><td class="hi">투자 방향 자체가 흔들릴 때</td><td class="hi">투자 원칙서</td><td>—</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 반영절차 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>03</b>반영 절차</div>
+      <h2 class="block-title">종목 평가 → 매뉴얼 개정</h2>
+    </div>
+    <div class="block-body">
+      <p>3층(종목 평가서)에서 판정이 바뀌어도, 2층(매뉴얼)에 반영되지 않으면 실제 행동으로 이어지지 않는다. 그래서 규칙은 하나다.</p>
+      <div class="rule-list">
+        <div class="rule">
+          <div class="ico">01</div>
+          <p><b>분기 재검증 후 2주 이내</b>에 판정 변경분을 실행 매뉴얼에 개정 반영한다.</p>
+        </div>
+        <div class="rule">
+          <div class="ico">02</div>
+          <p><b>매뉴얼에 반영되지 않은 종목 평가</b>는 참고 의견으로만 취급하고, 실전 매수·매도 근거로 쓰지 않는다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 점검일정 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>04</b>일정</div>
+      <h2 class="block-title">집행 · 점검 타임라인</h2>
+    </div>
+    <div class="block-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026.08.20</div>
+          <div class="tl-body"><b>자녀 계좌 1차 집행</b><span>1억 원 중 60%</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026.09 중순</div>
+          <div class="tl-body"><b>자녀 계좌 2차 집행</b><span>나머지 40%</span></div>
+        </div>
+        <div class="tl-item now">
+          <div class="tl-date">2026.10 말</div>
+          <div class="tl-body"><b>★ 11월 집행 전 필수 재검증</b><span>4AI 종목 평가 갱신 + 가족 전체 AI 비중 재점검 — 4억 원 최대 집행 이벤트 직전</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026.11.20~</div>
+          <div class="tl-body"><b>부부 계좌 1차 집행</b><span>4억 원 분할매수 시작</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026.12</div>
+          <div class="tl-body"><b>부부 계좌 2차 집행</b><span></span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2027.01 말</div>
+          <div class="tl-body"><b>부부 계좌 3차 집행</b><span></span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2027.02</div>
+          <div class="tl-body"><b>부부 계좌 4차 집행</b><span></span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2027.02 말</div>
+          <div class="tl-body"><b>전체 리밸런싱 점검</b><span>6개월 주기 규율 적용</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2027.05 말</div>
+          <div class="tl-body"><b>한국 알파 미집행분 처리</b><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 긴급상황 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>05</b>긴급 상황</div>
+      <h2 class="block-title">폭락장에서 하지 말아야 할 것</h2>
+    </div>
+    <div class="block-body">
+      <div class="emergency">
+        <div class="emergency-head"><span class="dot"></span><b>시장이 갑자기 크게 하락했을 때</b></div>
+        <ol>
+          <li><b>자녀 계좌는 건드리지 않는다.</b></li>
+          <li>S&amp;P500·나스닥100·배당 ETF를 감정적으로 매도하지 않는다.</li>
+          <li>AI 개별주를 추가매수하기 전에 <b>가족 전체 AI 비중부터 확인</b>한다.</li>
+          <li>전략적 현금 1억 원 외의 돈을 앞당겨 쓰지 않는다.</li>
+          <li>분할매수 대기금은 원래 정한 날짜에만 집행한다.</li>
+          <li>하락장 트리거가 실제로 발동했을 때만 전략적 현금을 사용한다.</li>
+          <li>판단이 어려우면 새 매수는 보류하고, <b>가족 자산 통합 시트부터 업데이트</b>한다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 버전관리 -->
+  <section class="block">
+    <div class="block-head">
+      <div class="block-num"><b>06</b>버전 관리</div>
+      <h2 class="block-title">최신본 · 구버전 규칙</h2>
+    </div>
+    <div class="block-body">
+      <div class="rule-list">
+        <div class="rule">
+          <div class="ico">01</div>
+          <p><b>이 허브에 연결된 파일만</b> 현재 유효한 문서다.</p>
+        </div>
+        <div class="rule">
+          <div class="ico">02</div>
+          <p>같은 종류의 문서가 여러 개면 <b>가장 최신 날짜</b>의 문서만 사용한다.</p>
+        </div>
+        <div class="rule">
+          <div class="ico">03</div>
+          <p>구버전은 삭제하지 않고 <b>archive 폴더</b>에 보관한다 — 판단 이력 추적용.</p>
+        </div>
+        <div class="rule">
+          <div class="ico">04</div>
+          <p>새 파일은 <b>영문 + 기준일(YYYYMMDD)</b> 형식으로 저장한다. 한글·괄호 파일명은 링크 주소가 지저분해진다.</p>
+        </div>
+      </div>
+
+      <table class="data" style="margin-top:22px">
+        <tr><th>문서</th><th>권장 파일명</th></tr>
+        <tr><td class="hi">허브</td><td>family_investment_hub.html</td></tr>
+        <tr><td class="hi">투자 원칙서</td><td>investment_principles_20260707.html</td></tr>
+        <tr><td class="hi">실행 매뉴얼</td><td>family_investment_plan_20260707.html</td></tr>
+        <tr><td class="hi">종목 평가서</td><td>portfolio_review_4ai_20260706.html</td></tr>
+        <tr class="now"><td class="hi">10월 재검증판</td><td>portfolio_review_4ai_20261031.html</td></tr>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span>뀨가족 투자 가이드 허브 · Index Document</span>
+  <span>원본 3개 문서는 이 허브가 수정하지 않는다 — 링크만 연결한다</span>
+</footer>
+
+</body>
+</html>
